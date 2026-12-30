@@ -16,7 +16,7 @@ Si aggiunge `coda/<nome>.json` su main:
 - Nessun automatismo: un video esce solo quando lo dice Gio.
 
 ## Collegamento
-- Variabile: `YT_CLIENT_ID` (non secret: GitHub nasconderebbe l'id nel link di accesso). Secret: `YT_CLIENT_SECRET`, `BLOX_TOKEN` (lettura di Motore-3D), `BUFFER_API_KEY`.
+- L'id dell'app Google sta in `config.yaml`. Secret: `YT_CLIENT_SECRET`, `BLOX_TOKEN` (lettura di Motore-3D), `BUFFER_API_KEY`.
 - Workflow **Collega YouTube**: con la casella vuota da' il link di Google, con l'indirizzo `localhost:8080/?code=...` collega il canale.
 - Workflow **Controlla collegamenti**: prova tutto senza pubblicare.
 - `docs/` e' la pagina info con la privacy (GitHub Pages: main, /docs). Non rinominare il repo: il link e' registrato su Google.
