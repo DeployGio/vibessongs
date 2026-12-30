@@ -1,0 +1,23 @@
+name: Controlla collegamenti
+# Non pubblica niente. A mano, oppure quando si modifica il controllo stesso.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["pubblica/controlla.py", ".github/workflows/controlla.yml"]
+permissions:
+  contents: read
+jobs:
+  controlla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_CLIENT_ID: ${{ vars.YT_CLIENT_ID || secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      BLOX_TOKEN: ${{ secrets.BLOX_TOKEN }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - run: python -m pubblica.controlla

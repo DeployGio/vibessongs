@@ -1,0 +1,32 @@
+name: Pubblica
+# Parte quando una scheda arriva in coda/ su main, oppure a mano. Non serve il PC acceso: il video e' gia' in Motore-3D.
+on:
+  push:
+    branches: [main]
+    paths: ["coda/*.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: canale
+  cancel-in-progress: false
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      YT_CLIENT_ID: ${{ vars.YT_CLIENT_ID || secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      BLOX_TOKEN: ${{ secrets.BLOX_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - name: Pubblica la coda
+        run: python -m pubblica.video
+      - name: Salva lo storico
+        if: always()
+        run: python -m pubblica.salva "Aggiorna coda e storico" coda data

@@ -1,0 +1,39 @@
+name: Collega YouTube
+# 1) Avviato con la casella vuota: scrive nel riepilogo il link di Google da aprire.
+# 2) Avviato con l'indirizzo localhost:8080/?code=... : collega il canale.
+on:
+  workflow_dispatch:
+    inputs:
+      codice:
+        description: "Prima volta: lascia vuoto. Seconda volta: incolla l'indirizzo localhost:8080/?code=..."
+        required: false
+permissions:
+  contents: write
+concurrency: canale
+jobs:
+  collega:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - name: Link di Google
+        if: inputs.codice == ''
+        env:
+          YT_CLIENT_ID: ${{ vars.YT_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+        run: python -m pubblica.collega link
+      - name: Collega
+        if: inputs.codice != ''
+        env:
+          AUTH_CODE: ${{ inputs.codice }}
+          YT_CLIENT_ID: ${{ vars.YT_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+        run: |
+          echo "::add-mask::$AUTH_CODE"
+          python -m pubblica.collega scambia
+      - name: Salva
+        if: inputs.codice != ''
+        run: python -m pubblica.salva "Collega YouTube (token cifrato)" data config.yaml
