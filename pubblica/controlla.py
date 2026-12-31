@@ -1,10 +1,14 @@
 """Controlla i collegamenti senza pubblicare niente: YouTube, Motore-3D e, se c'e' la chiave, Buffer."""
+import json
 import os
+from pathlib import Path
 
 import requests
 
 from . import tiktok
 from .base import canale, config, segreto, youtube
+
+ROOT_STORICO = Path(__file__).resolve().parent.parent / "data" / "storico.json"
 
 
 def motore() -> str:
@@ -31,10 +35,17 @@ def etichetta() -> str:
     return "accettata da Buffer (" + tiktok.etichetta_ia().strip(" ,") + ")"
 
 
+def ultimo_tiktok() -> str:
+    """Stato e link dell'ultimo video mandato su TikTok."""
+    p = ROOT_STORICO
+    ultimi = [v for v in json.loads(p.read_text(encoding="utf-8")) if v.get("tiktok")] if p.exists() else []
+    return f"{ultimi[-1]['titolo']}: {tiktok.stato(ultimi[-1]['tiktok'])}" if ultimi else "nessun video"
+
+
 if __name__ == "__main__":
     errori = 0
     for nome, prova in (("YouTube", lambda: canale(youtube())["snippet"]["title"]), ("Motore 3D", motore), ("Buffer", buffer),
-                        ("Etichetta IA TikTok", etichetta)):
+                        ("Etichetta IA TikTok", etichetta), ("Ultimo TikTok", ultimo_tiktok)):
         try:
             print(f"OK {nome}: {prova()}")
         except (Exception, SystemExit) as e:
