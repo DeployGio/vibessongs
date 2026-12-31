@@ -112,6 +112,19 @@ def rimanda_tiktok(s: dict, cfg: dict) -> None:
     print(f"TikTok, stato: {tiktok.stato(nuovo)}")
 
 
+def rimetti_copertina(yt, s: dict) -> None:
+    """Solo la copertina di un video gia' uscito (YouTube a volte la rifiuta: troppe in poco tempo, errore 429)."""
+    lista = storico()
+    voce = next((v for v in lista if v["video"] == s.get("video")), None)
+    if not voce or not s.get("copertina"):
+        raise ValueError("solo_copertina: servono un video gia' caricato e la copertina")
+    if not metti_copertina(yt, voce["video_id"], copertina_jpg(scarica(s["copertina"], LAVORO))):
+        raise ValueError("copertina ancora rifiutata")
+    voce["copertina"] = True
+    STORICO.write_text(json.dumps(lista, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Copertina messa: https://youtu.be/{voce['video_id']}")
+
+
 def pubblica(yt, s: dict, cfg: dict) -> None:
     # il video e' la chiave: lo stesso file non parte mai due volte
     if any(v["video"] == s.get("video") for v in storico()):
@@ -158,6 +171,10 @@ def main() -> int:
     for f in schede:
         try:
             s = json.loads(f.read_text(encoding="utf-8"))
+            if s.get("solo_copertina"):
+                rimetti_copertina(yt, s)
+                f.unlink()
+                continue
             rimanda_tiktok(s, cfg) if s.get("solo_tiktok") else pubblica(yt, s, cfg)
             f.unlink()
         except Exception as e:  # una scheda sbagliata non blocca le altre e resta in coda
