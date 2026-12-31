@@ -14,3 +14,5 @@ video:
 tiktok_buffer_canale: "vibessongs98"
 # Etichetta "generato con IA" su TikTok (Gio 30/12).
 tiktok_etichetta_ia: true
+# Gio 31/12: niente copertina attaccata in fondo al video su TikTok (rovina il video), la mette lui a mano.
+tiktok_copertina_in_fondo: false

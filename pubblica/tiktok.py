@@ -172,6 +172,7 @@ def manda(video: Path, titolo: str, tag: list[str], when=None, copertina: Path |
     canale = trova_canale(org, voluto)
     with tempfile.TemporaryDirectory() as tmp:
         copia = Path(tmp) / "tiktok.mp4"
-        ms = con_copertina(video, copertina, copia)
+        # Gio 31/12: qui la copertina non va mai attaccata in fondo al video, su TikTok la mette lui
+        ms = con_copertina(video, copertina, copia) if config().get("tiktok_copertina_in_fondo", False) else None
         return pubblica(canale, carica_video(org, copia if ms else video), didascalia(titolo.strip(), tag),
                         when.isoformat() if when else None, ms or 1500)
