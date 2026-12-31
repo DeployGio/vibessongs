@@ -1,6 +1,6 @@
 # Canale vibessongs (video animati sulle canzoni). Questo repo pubblica; i video finiti stanno in Motore-3D (privato).
 canale:
-  id: ""            # UC... : lo scrive da solo "Collega YouTube"; poi, se il canale collegato e' un altro, tutto si ferma
+  id: "UCjCgKAa-0Ut_eAO19TeWDBg"            # UC... : lo scrive da solo "Collega YouTube"; poi, se il canale collegato e' un altro, tutto si ferma
   lingua: "it"      # predefinita; ogni scheda puo' avere la sua "lingua"
 motore: "DeployGio/Motore-3D"   # da qui si prendono i video finiti
 google:
