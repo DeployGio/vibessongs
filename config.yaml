@@ -11,6 +11,6 @@ video:
   privacy: "private"        # predefinita: niente diventa pubblico se la scheda non lo dice
 
 # Nome del canale TikTok come appare su Buffer. Vuoto = TikTok spento.
-tiktok_buffer_canale: ""
+tiktok_buffer_canale: "vibessongs98"
 # Etichetta "generato con IA" su TikTok (Gio 30/12).
 tiktok_etichetta_ia: true
