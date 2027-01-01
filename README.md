@@ -13,7 +13,7 @@ Si aggiunge `coda/<nome>.json` su main:
 
 - `ora` e' di Zurigo e facoltativa. Senza `privacy` il video resta privato.
 - Lo stesso file non viene mai caricato due volte (`data/storico.json`). Una scheda con un errore resta in `coda/`.
-- Canzoni: un video esce solo quando lo dice Gio. Stickman motivazionali: uno al giorno in automatico alle 16 (Gio 1/1/2027), schede `stick-AAAAMMGG`.
+- Canzoni: un video esce solo quando lo dice Gio. Stickman motivazionali: uno al giorno in automatico alle 16 (Gio 1/1/2027), schede `stick-AAAAMMGG`, solo su YouTube: sempre `"tiktok": false`.
 
 ## Collegamento
 - L'id dell'app Google sta in `config.yaml`. Secret: `YT_CLIENT_SECRET`, `BLOX_TOKEN` (lettura di Motore-3D), `BUFFER_API_KEY`.
